@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutas de las Moliendas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: columna editorial con una portada inmersiva de cañal en movimiento; el resto es sobrio, con etapas y productos interactivos. */
+:root {
+  --bg: #f5f7f3;
+  --surface: #ffffff;
+  --fg: #1c2420;
+  --muted: #5d6a62;
+  --line: #dde3dc;
+  --accent: #2f6b45;
+  --panela: #b4691f;
+  --ph-a: #e9eee8;
+  --ph-b: #e1e8e0;
+  --field: #1f3d2b;
+  --field-2: #2d5a3e;
+  --stalk: #7fb08a;
+  --on-field: #f2f6f1;
+  --glow: #e8a85a;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121714; --surface: #1a211d; --fg: #e8eee9; --muted: #9aa8a0; --line: #2a342e;
+    --accent: #7fc296; --panela: #e0a064; --ph-a: #1a211d; --ph-b: #202823;
+    --field: #17301f; --field-2: #234a31; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121714; --surface: #1a211d; --fg: #e8eee9; --muted: #9aa8a0; --line: #2a342e;
+  --accent: #7fc296; --panela: #e0a064; --ph-a: #1a211d; --ph-b: #202823;
+  --field: #17301f; --field-2: #234a31; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+.wrap { max-width: 1000px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* Encabezado fijo con barra de avance */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top .row { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 14px 0; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+nav { display: flex; gap: 18px; font-size: 14px; overflow-x: auto; white-space: nowrap; min-width: 0; scrollbar-width: none; margin-left: auto; }
+nav::-webkit-scrollbar { display: none; }
+nav a { text-decoration: none; color: var(--muted); padding: 2px 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--fg); }
+nav a.on { color: var(--fg); border-bottom-color: var(--panela); }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--panela); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Portada */
+.hero { position: relative; margin-top: 24px; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, var(--field) 0%, var(--field-2) 100%); color: var(--on-field); min-height: 480px; display: grid; align-content: start; }
+.hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -200px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, rgba(232,168,90,0) 68%); opacity: 0.55; }
+.hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .copy { position: relative; display: grid; gap: 20px; padding: 56px clamp(20px, 5vw, 56px) 0; max-width: 640px; }
+.hero .label { color: rgba(242,246,241,0.72); }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 700; }
+.hero h1 em { font-style: normal; color: var(--glow); }
+.hero p.lead { font-size: 1.12rem; color: rgba(242,246,241,0.86); max-width: 48ch; }
+.hero .cta { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+.hero .btn { background: var(--glow); border-color: var(--glow); color: #1c2420; }
+.hero .btn.ghost { background: transparent; color: var(--on-field); border-color: rgba(242,246,241,0.5); }
+.cane { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+
+.facts-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts-bar div { padding: 16px 0; display: grid; gap: 2px; }
+.facts-bar div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.facts-bar b { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }
+.facts-bar span { color: var(--muted); font-size: 13px; }
+
+section { padding: 72px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px 48px; }
+.facts-bar + section, main > section:first-of-type { border-top: 0; }
+section > .label { padding-top: 6px; }
+section h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 20px; }
+.body { display: grid; gap: 16px; max-width: 64ch; min-width: 0; align-content: start; }
+.body.wide { max-width: none; }
+
+/* Glosario */
+.glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 0; }
+.glossary div { padding: 12px 0; border-top: 1px solid var(--line); }
+.glossary dt { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; color: var(--panela); }
+.glossary dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+
+/* Etapas */
+.stepper { display: grid; gap: 20px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab { appearance: none; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.tab i { font-style: normal; font-family: var(--font-display); color: var(--panela); }
+.tab:hover { color: var(--fg); border-color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tab[aria-selected="true"] i { color: var(--glow); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 24px 0 0; border-top: 1px solid var(--line); align-items: start; }
+.js .stage:not(.on) { display: none; }
+.stage h3 { font-size: 1.6rem; margin-bottom: 10px; }
+.stage p { color: var(--muted); }
+.stage .tool { margin-top: 14px; font-size: 14px; }
+.stage .tool b { color: var(--fg); }
+.stage .ph { aspect-ratio: 4 / 3; height: auto; }
+
+/* Productos */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { appearance: none; font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+.products article { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.products .ph { aspect-ratio: 1 / 1; height: auto; }
+.products .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--panela); }
+.products h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+.products p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+.note { font-size: 14px; color: var(--muted); }
+
+/* Paradas */
+ol.stops { list-style: none; margin: 8px 0 0; padding: 0 0 0 28px; max-width: 64ch; position: relative; display: grid; gap: 0; }
+ol.stops::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; background: var(--line); }
+ol.stops li { position: relative; padding: 14px 0 14px 8px; }
+ol.stops li::before { content: ""; position: absolute; left: -26px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--panela); }
+ol.stops h3 { font-size: 1.1rem; letter-spacing: -0.01em; }
+ol.stops p { color: var(--muted); font-size: 15px; }
+
+/* Vivencias */
+.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.moments div { padding: 22px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.moments h3 { font-size: 1.05rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+.moments p { color: var(--muted); font-size: 15px; }
+
+/* Ubicación */
+.coords { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.coords code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-width: 0; }
+.btn { appearance: none; font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); text-decoration: none; cursor: pointer; display: inline-block; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { opacity: 0.88; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Visita */
+dl.facts { margin: 0; display: grid; gap: 0; max-width: 64ch; }
+dl.facts div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+dl.facts div:last-child { border-bottom: 1px solid var(--line); }
+dl.facts dt { color: var(--muted); font-size: 14px; }
+dl.facts dd { margin: 0; }
+.faq { max-width: 64ch; margin-top: 12px; }
+.faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--panela); font-size: 1.2rem; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--muted); padding-top: 8px; font-size: 16px; }
+
+/* Galería */
+.ph { background: repeating-linear-gradient(135deg, var(--ph-a) 0 14px, var(--ph-b) 14px 28px); border: 1px solid var(--line); border-radius: 4px; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; padding: 12px; width: 100%; min-height: 120px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery .ph { aspect-ratio: 4 / 3; }
+.gallery figure:first-child .ph { aspect-ratio: auto; height: 100%; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
+
+footer { border-top: 1px solid var(--line); padding-top: 28px; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 40px; align-items: center; }
+.contact .text { display: grid; gap: 18px; min-width: 0; }
+.contact .num { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.btn.wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.btn.big { padding: 12px 20px; font-size: 15px; }
+.qr { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; justify-items: center; text-align: center; }
+.qr svg { width: 100%; height: auto; display: block; max-width: 220px; }
+.qr span { font-size: 13px; color: #4a554e; }
+@media (max-width: 760px) { .contact { grid-template-columns: minmax(0, 1fr); gap: 24px; } .qr { max-width: 260px; } }
+@media (max-width: 760px) {
+  section { grid-template-columns: minmax(0, 1fr); padding: 52px 0; gap: 12px; }
+  .hero { min-height: 440px; }
+  .hero .copy { padding-top: 40px; }
+  .facts-bar { grid-template-columns: minmax(0, 1fr); }
+  .facts-bar div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .glossary { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .moments { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+  .gallery figure:first-child .ph { aspect-ratio: 4 / 3; height: auto; }
+  dl.facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .brand { font-size: 15px; }
+}
+@media (max-width: 440px) { .products { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cane { animation: none; } }
+html{color-scheme:light}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="row">
+      <a class="brand" href="#inicio">Rutas de las Moliendas</a>
+      <nav id="nav" aria-label="Secciones">
+        <a href="#molienda">La molienda</a>
+        <a href="#etapas">Etapas</a>
+        <a href="#productos">Productos</a>
+        <a href="#ruta">La ruta</a>
+        <a href="#vivir">Vivencias</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#galeria">Galería</a>
+        <a href="#visita">Visita</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <svg id="field" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <div class="copy">
+        <p class="label">Yantzaza · Zamora Chinchipe · Ecuador</p>
+        <h1>Rutas de las <em>moliendas</em></h1>
+        <p class="lead">Del cañal al trapiche, de la paila a la panela. Un recorrido por la tradición que endulza el sur de la Amazonía ecuatoriana.</p>
+        <div class="cta">
+          <a class="btn" href="#etapas">Ver cómo se hace</a>
+          <a class="btn ghost" href="#ubicacion">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts-bar">
+      <div><b>Yantzaza</b><span>Cantón</span></div>
+      <div><b>Zamora Chinchipe</b><span>Provincia</span></div>
+      <div><b>−3.8070, −78.7751</b><span>Coordenadas</span></div>
+    </div>
+
+    <section id="molienda">
+      <p class="label">La molienda</p>
+      <div class="body">
+        <h2>Una tradición que se visita</h2>
+        <p>La molienda es la jornada en que se exprime la caña de azúcar en el trapiche para obtener su jugo, el guarapo. De ese jugo, cocinado en grandes pailas, salen la panela, la miel de caña y, en algunas fincas, el aguardiente.</p>
+        <p>En Yantzaza las moliendas forman parte de la vida rural y de la oferta de turismo comunitario. Visitarlas permite ver el proceso completo, probar el guarapo recién hecho y conversar con las familias que mantienen el oficio.</p>
+        <dl class="glossary">
+          <div><dt>Trapiche</dt><dd>Máquina de rodillos que aprieta la caña y suelta el jugo.</dd></div>
+          <div><dt>Guarapo</dt><dd>El jugo fresco de la caña, antes de cocinarlo.</dd></div>
+          <div><dt>Paila</dt><dd>Olla ancha y baja donde hierve el jugo hasta espesar.</dd></div>
+          <div><dt>Hornilla</dt><dd>Horno de barro o ladrillo que calienta las pailas.</dd></div>
+          <div><dt>Bagazo</dt><dd>La fibra seca que queda al moler; sirve de leña para la hornilla.</dd></div>
+          <div><dt>Cachaza</dt><dd>La espuma que se retira al hervir el jugo.</dd></div>
+          <div><dt>Panelero</dt><dd>Quien conduce la cocción y reconoce el punto exacto.</dd></div>
+          <div><dt>Melcocha</dt><dd>Dulce de panela en punto de caramelo, jalado hasta que brilla.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="etapas">
+      <p class="label">Etapas</p>
+      <div class="body wide">
+        <h2>De la caña a la panela</h2>
+        <div class="stepper" id="stepper">
+          <div class="tabs" role="tablist" aria-label="Etapas de la molienda"></div>
+          <div class="stage on" data-title="Corte y acopio">
+            <div><h3>Corte y acopio</h3><p>Se cosecha la caña madura a ras del suelo y se le quitan las hojas. Los tallos se juntan cerca del trapiche para moler pronto, porque el jugo se echa a perder si la caña espera demasiado.</p><p class="tool"><b>Se usa:</b> machete, canastos y bestias de carga.</p></div>
+            <div class="ph">Foto del corte de caña</div>
+          </div>
+          <div class="stage" data-title="Molienda">
+            <div><h3>Molienda</h3><p>Los tallos pasan entre los rodillos del trapiche, que los aprietan y sueltan el jugo. Lo que queda es el bagazo, que se apila y se seca al sol para usarlo como leña.</p><p class="tool"><b>Se usa:</b> trapiche de rodillos, movido por motor o, en los más antiguos, por fuerza animal.</p></div>
+            <div class="ph">Foto del trapiche</div>
+          </div>
+          <div class="stage" data-title="Guarapo">
+            <div><h3>Guarapo</h3><p>El jugo cae a un recipiente y se cuela para sacarle fibras y tierra. Es el momento de probarlo: dulce, frío y con olor a campo.</p><p class="tool"><b>Se usa:</b> coladores de tela o malla y tinas.</p></div>
+            <div class="ph">Foto del guarapo</div>
+          </div>
+          <div class="stage" data-title="Cocción">
+            <div><h3>Cocción en paila</h3><p>El guarapo se vierte en las pailas sobre la hornilla, alimentada con bagazo seco. Al hervir sube una espuma, la cachaza, que se retira con paciencia para que la panela salga limpia.</p><p class="tool"><b>Se usa:</b> pailas, hornilla y espumadera.</p></div>
+            <div class="ph">Foto de la paila</div>
+          </div>
+          <div class="stage" data-title="El punto">
+            <div><h3>El punto</h3><p>Cuando el jugo espesa, el panelero lo reconoce por el color, el aroma y cómo cae de la cuchara. Ahí decide si se queda en miel o sigue hasta el punto de panela. Se aprende con los años, no con un termómetro.</p><p class="tool"><b>Se usa:</b> cuchara larga y la experiencia del panelero.</p></div>
+            <div class="ph">Foto del panelero</div>
+          </div>
+          <div class="stage" data-title="Batido y moldeo">
+            <div><h3>Batido y moldeo</h3><p>La miel en su punto se bate hasta que se vuelve espesa y clara. Se vierte en moldes y, al enfriarse, endurece en bloques de panela.</p><p class="tool"><b>Se usa:</b> batea, paletas y moldes de madera.</p></div>
+            <div class="ph">Foto de la panela</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <p class="label">Productos</p>
+      <div class="body wide">
+        <h2>Todo lo que sale de la caña</h2>
+        <p style="max-width:64ch;color:var(--muted)">De una sola caña se aprovecha casi todo: lo que se bebe, lo que se come, lo que se guarda en la despensa y lo que vuelve al campo.</p>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar productos">
+          <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-f="bebidas" aria-pressed="false">Bebidas</button>
+          <button class="chip" type="button" data-f="dulces" aria-pressed="false">Dulces</button>
+          <button class="chip" type="button" data-f="despensa" aria-pressed="false">Despensa</button>
+          <button class="chip" type="button" data-f="campo" aria-pressed="false">Del campo</button>
+        </div>
+        <div class="products" id="products">
+          <article data-c="bebidas"><div class="ph">Foto</div><span class="tag">Bebida</span><h3>Guarapo</h3><p>Jugo de caña recién molido, frío y dulce. Se toma en el mismo trapiche.</p></article>
+          <article data-c="bebidas"><div class="ph">Foto</div><span class="tag">Bebida</span><h3>Agua de panela</h3><p>Panela disuelta en agua caliente. Se toma sola, con limón o con un trozo de queso.</p></article>
+          <article data-c="bebidas"><div class="ph">Foto</div><span class="tag">Bebida · mayores de edad</span><h3>Aguardiente de caña</h3><p>Destilado artesanal que producen algunas fincas a partir del jugo fermentado.</p></article>
+          <article data-c="dulces despensa"><div class="ph">Foto</div><span class="tag">Dulce</span><h3>Panela en bloque</h3><p>Miel de caña cristalizada, sin refinar, que se parte en trozos para endulzar o comer sola.</p></article>
+          <article data-c="dulces"><div class="ph">Foto</div><span class="tag">Dulce</span><h3>Melcocha</h3><p>Panela en punto de caramelo, jalada con las manos hasta que se vuelve clara y brillante.</p></article>
+          <article data-c="dulces"><div class="ph">Foto</div><span class="tag">Dulce</span><h3>Alfeñique</h3><p>Dulce de panela estirado en barras delgadas, típico de las fiestas y los mercados.</p></article>
+          <article data-c="despensa"><div class="ph">Foto</div><span class="tag">Despensa</span><h3>Miel de caña</h3><p>Jugo cocido y espesado en la paila. Va bien con quesos, pan, cuajada y postres.</p></article>
+          <article data-c="despensa"><div class="ph">Foto</div><span class="tag">Despensa</span><h3>Panela granulada</h3><p>Panela molida o batida hasta quedar en granos, fácil de medir y de disolver.</p></article>
+          <article data-c="despensa"><div class="ph">Foto</div><span class="tag">Despensa</span><h3>Vinagre de caña</h3><p>Se obtiene al dejar fermentar el jugo. Algunas familias lo preparan para la cocina.</p></article>
+          <article data-c="campo"><div class="ph">Foto</div><span class="tag">Del campo</span><h3>Bagazo</h3><p>La fibra que queda al moler. Seca, alimenta la hornilla; también se usa como abono.</p></article>
+          <article data-c="campo"><div class="ph">Foto</div><span class="tag">Del campo</span><h3>Cachaza</h3><p>La espuma que se retira al hervir. Muchas fincas la dan al ganado o la devuelven a la tierra.</p></article>
+          <article data-c="campo"><div class="ph">Foto</div><span class="tag">Del campo</span><h3>Cogollo</h3><p>La punta verde de la caña. Se corta al cosechar y sirve de forraje para el ganado.</p></article>
+        </div>
+        <p class="note">Los productos varían según la finca y la temporada. Falta confirmar cuáles se ofrecen en esta ruta y a qué precio.</p>
+      </div>
+    </section>
+
+    <section id="ruta">
+      <p class="label">La ruta</p>
+      <div class="body">
+        <h2>Paradas del recorrido</h2>
+        <p>Un orden sugerido para recorrer la molienda de principio a fin. Los nombres y tiempos se confirman con los anfitriones.</p>
+        <ol class="stops">
+          <li><h3>Recepción</h3><p>Bienvenida, explicación breve y recomendaciones de seguridad.</p></li>
+          <li><h3>El cañal</h3><p>Caminata corta entre las cañas, con explicación del cultivo.</p></li>
+          <li><h3>El trapiche</h3><p>Se ve moler la caña y se prueba el guarapo recién salido.</p></li>
+          <li><h3>La hornilla y la paila</h3><p>Se sigue la cocción del jugo hasta la miel y el punto de panela.</p></li>
+          <li><h3>Degustación</h3><p>Miel, panela y derivados para probar en la mesa.</p></li>
+          <li><h3>Tienda de productos</h3><p>Se pueden llevar panela, miel y dulces hechos en la finca.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="vivir">
+      <p class="label">Vivencias</p>
+      <div class="body wide">
+        <h2>Qué se vive en una molienda</h2>
+        <div class="moments">
+          <div><h3>Ver el trapiche en marcha</h3><p>El ruido de los rodillos y el chorro de jugo son lo primero que se recuerda.</p></div>
+          <div><h3>Probar lo recién hecho</h3><p>Guarapo frío, miel tibia y panela que aún no termina de endurecer.</p></div>
+          <div><h3>Caminar por el cañal</h3><p>Un paseo corto entre cañas altas, con sombra y olor a tierra húmeda.</p></div>
+          <div><h3>Conversar con los paneleros</h3><p>Escuchar cómo se reconoce el punto y cómo se enseña el oficio.</p></div>
+          <div><h3>Llevar algo a casa</h3><p>Panela, miel y dulces hechos ahí, directo de quien los produce.</p></div>
+          <div><h3>Fotografiar el proceso</h3><p>La luz del vapor sobre la paila es de las mejores. Conviene pedir permiso antes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion">
+      <p class="label">Ubicación</p>
+      <div class="body">
+        <h2>Cómo ubicar la ruta</h2>
+        <p>La ruta se encuentra en el cantón Yantzaza, en la provincia de Zamora Chinchipe. Estas son las coordenadas del punto de referencia.</p>
+        <div class="coords">
+          <code id="coords">-3.807006813498407, -78.77514723815753</code>
+          <button class="btn ghost" id="copy" type="button">Copiar</button>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.google.com/maps?q=-3.807006813498407,-78.77514723815753" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="btn ghost" href="https://www.openstreetmap.org/?mlat=-3.807007&amp;mlon=-78.775147#map=15/-3.807007/-78.775147" target="_blank" rel="noopener">Abrir en OpenStreetMap</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <p class="label">Galería</p>
+      <div class="body wide">
+        <h2>Imágenes de la ruta</h2>
+        <div class="gallery">
+          <figure><div class="ph">Foto 1</div></figure>
+          <figure><div class="ph">Foto 2</div></figure>
+          <figure><div class="ph">Foto 3</div></figure>
+          <figure><div class="ph">Foto 4</div></figure>
+          <figure><div class="ph">Foto 5</div></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="visita">
+      <p class="label">Visita</p>
+      <div class="body wide">
+        <h2>Antes de ir</h2>
+        <dl class="facts">
+          <div><dt>Desde Loja</dt><dd>Unos 104 km por carretera hasta Yantzaza.</dd></div>
+          <div><dt>Desde Cuenca</dt><dd>Unos 210 km, cerca de 4 horas por carretera.</dd></div>
+          <div><dt>Qué llevar</dt><dd>Calzado cerrado, ropa ligera, repelente y agua.</dd></div>
+          <div><dt>Horarios y precios</dt><dd>Por confirmar con los anfitriones de la ruta.</dd></div>
+          <div><dt>Contacto</dt><dd>WhatsApp y llamadas al +593 99 429 2520. <a href="#contacto" style="color:var(--accent)">Ver contacto</a></dd></div>
+        </dl>
+        <div class="faq">
+          <details><summary>¿Cuándo hay molienda?</summary><p>Depende de la finca y de cuándo se cosecha la caña. Conviene confirmar la fecha antes de viajar.</p></details>
+          <details><summary>¿Hay que reservar?</summary><p>Escríbenos por WhatsApp para confirmar. Si van grupos, lo mejor es avisar con tiempo.</p></details>
+          <details><summary>¿Cuánto dura la visita?</summary><p>Por confirmar. El tiempo depende de cuántas paradas se incluyan.</p></details>
+          <details><summary>¿Es apta para niños?</summary><p>En general sí, con cuidado. La hornilla y las pailas están muy calientes y los niños deben ir siempre acompañados.</p></details>
+          <details><summary>¿Se pueden comprar productos?</summary><p>Normalmente sí. Falta confirmar cuáles hay disponibles y si se acepta pago con tarjeta o solo efectivo.</p></details>
+        </div>
+      </div>
+    </section>
+  <section id="contacto">
+      <p class="label">Contacto</p>
+      <div class="body wide">
+        <h2>Contáctanos</h2>
+        <div class="contact">
+          <div class="text">
+            <p style="color:var(--muted);max-width:52ch">Pide información sobre horarios, precios y reservas. Escribe por WhatsApp, llama, o escanea el código con tu celular.</p>
+            <div class="num">+593 99 429 2520</div>
+            <div class="actions">
+              <a class="btn wa big" id="wa" href="https://wa.me/593994292520?text=Hola%2C%20buen%20d%C3%ADa.%20Vi%20la%20p%C3%A1gina%20de%20las%20Rutas%20de%20las%20Moliendas%20en%20Yantzaza%20y%20quisiera%20informaci%C3%B3n%20sobre%20horarios%2C%20precios%20y%20c%C3%B3mo%20reservar%20una%20visita.%20Gracias." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+              <a class="btn ghost big" href="tel:+593994292520">Llamar</a>
+              <button class="btn ghost big" id="copynum" type="button">Copiar número</button>
+            </div>
+            <p class="note">El mensaje ya viene escrito, pidiendo información sobre la ruta. Puedes cambiarlo antes de enviarlo.</p>
+          </div>
+          <div class="qr">
+            <div id="qr" role="img" aria-label="Código QR para escribir por WhatsApp al +593 99 429 2520"></div>
+            <span>Escanea para chatear por WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Rutas de las Moliendas · Yantzaza, Zamora Chinchipe</span>
+    <span>Ecuador</span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+
+  /* Cañal de la portada: tallos y hojas generados con una semilla fija, así se ve igual cada vez. */
+  var svg = document.getElementById("field");
+  var NS = "http://www.w3.org/2000/svg";
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var out = "";
+  var count = 34;
+  for (var i = 0; i < count; i++) {
+    var x = 20 + (960 / count) * i + (rnd() - 0.5) * 18;
+    var h = 150 + rnd() * 190;
+    var lean = (rnd() - 0.5) * 26;
+    var top = 480 - h;
+    var op = (0.28 + rnd() * 0.5).toFixed(2);
+    var w = (3 + rnd() * 3).toFixed(1);
+    var delay = (-rnd() * 6).toFixed(2);
+    var g = '<g class="cane" style="animation-delay:' + delay + 's;animation-duration:' + (5 + rnd() * 3).toFixed(1) + 's" opacity="' + op + '">';
+    g += '<line x1="' + x.toFixed(1) + '" y1="480" x2="' + (x + lean).toFixed(1) + '" y2="' + top.toFixed(1) + '" stroke="#7fb08a" stroke-width="' + w + '" stroke-linecap="round"/>';
+    for (var n = 1; n < 6; n++) {
+      var ny = 480 - (h * n) / 6;
+      var nx = x + (lean * n) / 6;
+      g += '<line x1="' + (nx - 4).toFixed(1) + '" y1="' + ny.toFixed(1) + '" x2="' + (nx + 4).toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#1f3d2b" stroke-width="1.4"/>';
+    }
+    var tx = x + lean;
+    for (var l = 0; l < 3; l++) {
+      var dir = l % 2 === 0 ? -1 : 1;
+      var len = 50 + rnd() * 60;
+      var ly = top + l * 14;
+      g += '<path d="M' + tx.toFixed(1) + ' ' + ly.toFixed(1) + ' Q' + (tx + dir * len * 0.6).toFixed(1) + ' ' + (ly - 30).toFixed(1) + ' ' + (tx + dir * len).toFixed(1) + ' ' + (ly + 14).toFixed(1) + '" fill="none" stroke="#7fb08a" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    out += g + '</g>';
+  }
+  svg.innerHTML = out;
+
+  /* Etapas */
+  var stepper = document.getElementById("stepper");
+  var tabs = stepper.querySelector(".tabs");
+  var stages = Array.prototype.slice.call(stepper.querySelectorAll(".stage"));
+  stages.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.innerHTML = "<i>" + (i + 1) + "</i>" + s.getAttribute("data-title");
+    b.addEventListener("click", function () { show(i); });
+    tabs.appendChild(b);
+  });
+  function show(k) {
+    var bs = tabs.children;
+    stages.forEach(function (s, i) {
+      s.classList.toggle("on", i === k);
+      bs[i].setAttribute("aria-selected", i === k ? "true" : "false");
+    });
+  }
+
+  /* Filtro de productos */
+  var chips = document.getElementById("chips");
+  var items = document.querySelectorAll("#products article");
+  chips.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    var f = b.getAttribute("data-f");
+    Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+    Array.prototype.forEach.call(items, function (a) {
+      a.hidden = !(f === "todos" || a.getAttribute("data-c").split(" ").indexOf(f) !== -1);
+    });
+  });
+
+  /* Barra de avance y sección activa */
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll("#nav a"), function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove("on"); });
+          links[en.target.id].classList.add("on");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("main > section").forEach(function (s) { io.observe(s); });
+  }
+
+  /* Código QR de WhatsApp */
+  try {
+    var waHref = document.getElementById("wa").href;
+    var qr = qrcode(0, "M");
+    qr.addData(waHref);
+    qr.make();
+    var n = qr.getModuleCount(), q = 4, d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + (c + q) + " " + (r + q) + "h1v1h-1z";
+    var size = n + q * 2;
+    document.getElementById("qr").innerHTML = '<svg viewBox="0 0 ' + size + ' ' + size + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="' + size + '" height="' + size + '" fill="#ffffff"/><path d="' + d + '" fill="#111111"/></svg>';
+  } catch (e) {
+    document.getElementById("qr").textContent = "Usa el botón de WhatsApp";
+  }
+  var cn = document.getElementById("copynum");
+  cn.addEventListener("click", function () {
+    function done() { cn.textContent = "Copiado"; setTimeout(function () { cn.textContent = "Copiar número"; }, 1800); }
+    try { navigator.clipboard.writeText("+593 99 429 2520").then(done, function () {}); } catch (e) {}
+  });
+
+  /* Copiar coordenadas */
+  var btn = document.getElementById("copy");
+  var txt = document.getElementById("coords");
+  btn.addEventListener("click", function () {
+    function done() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = "Copiar"; }, 1800); }
+    function fallback() {
+      try {
+        var r = document.createRange(); r.selectNodeContents(txt);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch (e) {}
+    }
+    try { navigator.clipboard.writeText(txt.textContent).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
