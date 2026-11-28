@@ -67,9 +67,10 @@ nav a.on { color: var(--fg); border-bottom-color: var(--panela); }
 
 /* Portada */
 .hero { position: relative; margin-top: 24px; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, var(--field) 0%, var(--field-2) 100%); color: var(--on-field); min-height: 480px; display: grid; align-content: start; }
-.hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -200px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, rgba(232,168,90,0) 68%); opacity: 0.55; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(12,28,18,0.90) 0%, rgba(12,28,18,0.72) 50%, rgba(12,28,18,0.38) 100%); }
+.hero .bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; border-radius: 0; }
 .hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero .copy { position: relative; display: grid; gap: 20px; padding: 56px clamp(20px, 5vw, 56px) 0; max-width: 640px; }
+.hero .copy { z-index: 2; position: relative; display: grid; gap: 20px; padding: 56px clamp(20px, 5vw, 56px) 0; max-width: 640px; }
 .hero .label { color: rgba(242,246,241,0.72); }
 .hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 700; }
 .hero h1 em { font-style: normal; color: var(--glow); }
@@ -176,13 +177,13 @@ dl.facts dd { margin: 0; }
 
 .ph:has(img) { position: relative; padding: 0; border: 0; overflow: hidden; background: var(--ph-a); }
 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
-.hero .logo { position: absolute; right: clamp(16px, 5vw, 56px); bottom: 28px; width: clamp(110px, 17vw, 190px); height: auto; border-radius: 50%; box-shadow: 0 8px 28px rgba(0,0,0,0.35); }
+.hero .logo { z-index: 2; position: absolute; right: clamp(16px, 5vw, 56px); bottom: 28px; width: clamp(110px, 17vw, 190px); height: auto; border-radius: 50%; box-shadow: 0 8px 28px rgba(0,0,0,0.35); }
 .hero { padding-bottom: 40px; }
 .photo { margin: 0; display: grid; gap: 10px; }
 .photo .ph { aspect-ratio: 16 / 9; }
 .photo figcaption { font-size: 14px; color: var(--muted); }
 .subhead { font-family: var(--font-display); font-size: 1.15rem; margin: 28px 0 4px; letter-spacing: -0.01em; }
-@media (max-width: 760px) { .hero { padding-bottom: 150px; } }
+@media (max-width: 760px) { .hero { padding-bottom: 150px; } .hero::before { background: linear-gradient(180deg, rgba(12,28,18,0.82) 0%, rgba(12,28,18,0.7) 60%, rgba(12,28,18,0.5) 100%); } }
 footer { border-top: 1px solid var(--line); padding-top: 28px; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
 
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 40px; align-items: center; }
@@ -241,7 +242,7 @@ img{max-width:100%}
 
   <main id="inicio">
     <div class="hero">
-      <svg id="field" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <img class="bg" src="img/hero-fondo.webp" alt="Productores de la Ruta de las Moliendas mostrando panela y mieles en el festival" fetchpriority="high" decoding="async">
       <img class="logo" src="img/logo.webp" alt="Logo de la Ruta de las Moliendas" width="190" height="190">
       <div class="copy">
         <p class="label">Yantzaza · Zamora Chinchipe · Ecuador</p>
@@ -259,13 +260,6 @@ img{max-width:100%}
       <div><b>Zamora Chinchipe</b><span>Provincia</span></div>
       <div><b>−3.8070, −78.7751</b><span>Coordenadas</span></div>
     </div>
-
-    <section id="festival" style="grid-template-columns:minmax(0,1fr)">
-      <figure class="photo">
-        <div class="ph"><img src="img/portada.webp" alt="Productores de Yantzaza sosteniendo cañas de azúcar en el escenario del festival" loading="eager" decoding="async"></div>
-        <figcaption>Productores y autoridades de Yantzaza en el Festival Agroturístico Ruta de las Moliendas.</figcaption>
-      </figure>
-    </section>
 
     <section id="molienda">
       <p class="label">La molienda</p>
@@ -490,39 +484,6 @@ img{max-width:100%}
 <script>
 (function () {
   document.documentElement.classList.add("js");
-
-  /* Cañal de la portada: tallos y hojas generados con una semilla fija, así se ve igual cada vez. */
-  var svg = document.getElementById("field");
-  var NS = "http://www.w3.org/2000/svg";
-  var seed = 7;
-  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  var out = "";
-  var count = 34;
-  for (var i = 0; i < count; i++) {
-    var x = 20 + (960 / count) * i + (rnd() - 0.5) * 18;
-    var h = 150 + rnd() * 190;
-    var lean = (rnd() - 0.5) * 26;
-    var top = 480 - h;
-    var op = (0.28 + rnd() * 0.5).toFixed(2);
-    var w = (3 + rnd() * 3).toFixed(1);
-    var delay = (-rnd() * 6).toFixed(2);
-    var g = '<g class="cane" style="animation-delay:' + delay + 's;animation-duration:' + (5 + rnd() * 3).toFixed(1) + 's" opacity="' + op + '">';
-    g += '<line x1="' + x.toFixed(1) + '" y1="480" x2="' + (x + lean).toFixed(1) + '" y2="' + top.toFixed(1) + '" stroke="#7fb08a" stroke-width="' + w + '" stroke-linecap="round"/>';
-    for (var n = 1; n < 6; n++) {
-      var ny = 480 - (h * n) / 6;
-      var nx = x + (lean * n) / 6;
-      g += '<line x1="' + (nx - 4).toFixed(1) + '" y1="' + ny.toFixed(1) + '" x2="' + (nx + 4).toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#1f3d2b" stroke-width="1.4"/>';
-    }
-    var tx = x + lean;
-    for (var l = 0; l < 3; l++) {
-      var dir = l % 2 === 0 ? -1 : 1;
-      var len = 50 + rnd() * 60;
-      var ly = top + l * 14;
-      g += '<path d="M' + tx.toFixed(1) + ' ' + ly.toFixed(1) + ' Q' + (tx + dir * len * 0.6).toFixed(1) + ' ' + (ly - 30).toFixed(1) + ' ' + (tx + dir * len).toFixed(1) + ' ' + (ly + 14).toFixed(1) + '" fill="none" stroke="#7fb08a" stroke-width="2.4" stroke-linecap="round"/>';
-    }
-    out += g + '</g>';
-  }
-  svg.innerHTML = out;
 
   /* Etapas */
   var stepper = document.getElementById("stepper");
